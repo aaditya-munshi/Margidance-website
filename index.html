@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!--
+  =============================================================
+  MARGI DANCE ACADEMY  ·  index.html   (Kathak · Indian classical)
+  =============================================================
+  Content on this page is REAL (from the academy's Facebook page).
+  Things still to supply are marked with the word "PLACEHOLDER"
+  (mainly: photos, the Google enrolment form, and exact fees).
+
+  HOW TO EDIT:
+  - Search for "PLACEHOLDER" to find everything left to fill in.
+  - Editable text lives between the > < of each tag; links are in href="".
+  - To add a class card / testimonial / event, copy a block marked
+    "COPY THIS BLOCK" and paste it below itself.
+  - Photos go in /assets — see the "PLACEHOLDER PHOTO" comments.
+  - Animations load from a CDN at the bottom. No build step.
+  =============================================================
+-->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Margi Dance Academy — Kathak Classes in Burnaby &amp; North Delta</title>
+<meta name="description" content="Margi Dance Academy teaches Kathak, the classical dance of North India, in Burnaby and North Delta. Ladies and kids' classes with gold-medallist instructor Sonal Munshi." />
+<meta name="author" content="Margi Dance Academy" />
+<link rel="canonical" href="https://margidanceacademy.com/" />
+
+<meta property="og:title" content="Margi Dance Academy — Kathak Classes" />
+<meta property="og:description" content="Learn Kathak in Burnaby & North Delta with gold-medallist instructor Sonal Munshi. Ladies and kids' classes — keep the culture alive." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://margidanceacademy.com/" />
+<!-- PLACEHOLDER: add /assets/og-image.jpg (1200x630) then uncomment -->
+<!-- <meta property="og:image" content="https://margidanceacademy.com/assets/og-image.jpg" /> -->
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Favicon: "म" mark on saffron -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23c25610%22/><text x=%2250%22 y=%2274%22 font-family=%22Georgia,serif%22 font-size=%2264%22 fill=%22%23fff4e2%22 text-anchor=%22middle%22>म</text></svg>" />
+
+<!-- Fonts: DM Serif Display (theatrical headings) + Mukta (body, Devanagari-capable) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+<script>document.documentElement.classList.add('has-js');</script>
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<header class="nav" id="top">
+  <div class="nav__inner container">
+    <a href="#top" class="nav__brand" aria-label="Margi Dance Academy — home">
+      <!-- Real logo -->
+      <img src="assets/logo.png" alt="Margi Dance Academy" class="nav__logo" />
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#kathak">The Art</a>
+      <a href="#classes">Classes</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#teacher">Teacher</a>
+      <a href="#voices">Voices</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="#contact" class="btn btn--solid btn--sm nav__cta">Join a class</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="theme-icon-light" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-dark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================= HERO (dark stage) ============================= -->
+  <section class="hero" data-stage>
+    <div class="hero__spot" aria-hidden="true"></div>
+    <div class="hero__inner container">
+      <p class="hero__kicker" data-hero>
+        <span class="dot" aria-hidden="true"></span> Indian Classical Dance · Since 2018
+      </p>
+      <h1 class="hero__title">
+        <span class="line" data-hero-line><span>Kathak — the classical</span></span>
+        <span class="line" data-hero-line><span>dance of <em>North&nbsp;India</em>,</span></span>
+        <span class="line" data-hero-line><span>taught with heart.</span></span>
+      </h1>
+      <p class="hero__lede" data-hero>
+        Fast pirouettes, intricate footwork, and graceful storytelling —
+        learn Kathak in Burnaby &amp; North Delta with gold-medallist teacher
+        Sonal Munshi. Classes for ladies and kids, all levels welcome.
+      </p>
+      <div class="hero__cta" data-hero>
+        <a href="#contact" class="btn btn--solid">Join a class</a>
+        <a href="#kathak" class="btn btn--ghost">Discover Kathak</a>
+      </div>
+
+      <ul class="hero__stats" data-hero>
+        <li><span class="stat__num" data-count="124" data-suffix="+">124+</span><span class="stat__label">Students &amp; followers</span></li>
+        <li><span class="stat__num" data-count="5" data-suffix="+">5+</span><span class="stat__label">Years teaching locally</span></li>
+        <li><span class="stat__num" data-count="2" data-suffix="">2</span><span class="stat__label">Locations · Burnaby &amp; Delta</span></li>
+      </ul>
+    </div>
+    <a href="#about" class="hero__scroll" aria-label="Scroll to content">
+      <span>Scroll</span>
+      <svg width="12" height="26" viewBox="0 0 12 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 0v22M1 17l5 6 5-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ============================= MARQUEE RIBBON ============================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Tatkar</span><span class="marquee__dot">•</span><span>Chakkar</span><span class="marquee__dot">•</span><span>Tukra</span><span class="marquee__dot">•</span><span>Abhinaya</span><span class="marquee__dot">•</span><span>Tala</span><span class="marquee__dot">•</span><span>Layakari</span><span class="marquee__dot">•</span><span>Ghungroo</span><span class="marquee__dot">•</span>
+      <span>Tatkar</span><span class="marquee__dot">•</span><span>Chakkar</span><span class="marquee__dot">•</span><span>Tukra</span><span class="marquee__dot">•</span><span>Abhinaya</span><span class="marquee__dot">•</span><span>Tala</span><span class="marquee__dot">•</span><span>Layakari</span><span class="marquee__dot">•</span><span>Ghungroo</span><span class="marquee__dot">•</span>
+    </div>
+  </div>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section id="about" class="section container">
+    <div class="lede-grid">
+      <div class="lede-grid__label" data-reveal>
+        <span class="eyebrow"><span class="eyebrow__bar"></span>About the academy</span>
+      </div>
+      <div class="lede-grid__body">
+        <h2 class="lede" data-reveal>
+          Keep the culture alive. Whether you dance for fitness, for the joy of
+          it, or to perform on stage — <em>Margi</em> welcomes you.
+        </h2>
+        <div class="prose" data-reveal>
+          <p>
+            Margi Dance Academy teaches Kathak, one of the eight classical dance
+            forms of India, in the Vancouver area. We offer group, semi-private
+            and private classes — the same extensive training you would find in
+            India — for ladies and for children aged six and up.
+          </p>
+          <p>
+            Class sizes are kept small (around 6–10 students) so every dancer
+            gets real attention and feedback. It is dancing that builds stamina,
+            posture and grace in the body; discipline, concentration and
+            coordination in the mind; and something uplifting for the spirit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= THE ART OF KATHAK (dark band) ============================= -->
+  <section id="kathak" class="section section--stage" data-stage>
+    <div class="container">
+      <header class="band-head" data-reveal>
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__bar"></span>The art of Kathak</span>
+        <h2 class="band-head__title">A dance thousands of years in the making.</h2>
+      </header>
+
+      <div class="artgrid">
+        <!-- COPY THIS BLOCK to add a trait -->
+        <article class="artcard" data-reveal>
+          <span class="artcard__idx">01</span>
+          <h3 class="artcard__title">Rooted in the north</h3>
+          <p>Originating in Northern India and now recognised and practised the world over — a living classical tradition.</p>
+        </article>
+        <article class="artcard" data-reveal>
+          <span class="artcard__idx">02</span>
+          <h3 class="artcard__title">Footwork &amp; pirouettes</h3>
+          <p>Fast pirouettes (<em>chakkar</em>) and crisp footwork (<em>tatkar</em>) are the signature marks of Kathak.</p>
+        </article>
+        <article class="artcard" data-reveal>
+          <span class="artcard__idx">03</span>
+          <h3 class="artcard__title">Grace in motion</h3>
+          <p>Graceful postures and fine, gentle-but-swift movements — expression and rhythm woven together.</p>
+        </article>
+        <article class="artcard" data-reveal>
+          <span class="artcard__idx">04</span>
+          <h3 class="artcard__title">Body, mind &amp; spirit</h3>
+          <p>Builds stamina and posture, sharpens discipline and focus, and is fundamentally uplifting and joyful.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CLASSES ============================= -->
+  <section id="classes" class="section container">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__bar"></span>Classes</span>
+      <h2 class="sec-head__title">Find your class.</h2>
+      <p class="sec-head__sub">Accepting new students — ladies and kids. Group classes run on weekends and evenings; advanced lessons on Saturdays.</p>
+    </header>
+
+    <div class="classgrid">
+      <!-- COPY THIS BLOCK to add a class -->
+      <article class="classcard" data-reveal>
+        <div class="classcard__top">
+          <h3 class="classcard__title">Ladies — Beginner</h3>
+          <span class="classcard__tag">Group</span>
+        </div>
+        <p class="classcard__desc">Learn the basics and a first composition in a friendly, all-levels batch. A great way to stay fit and connect with the art.</p>
+        <ul class="classcard__facts">
+          <li><span>Who</span> Ladies, all levels</li>
+          <li><span>Size</span> ~6–8 per class</li>
+          <li><span>When</span> Sun 11:30am · Tue 7:00pm</li>
+        </ul>
+        <a href="#contact" class="classcard__link">Enquire <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="classcard" data-reveal>
+        <div class="classcard__top">
+          <h3 class="classcard__title">Kids — Beginner</h3>
+          <span class="classcard__tag">Group</span>
+        </div>
+        <p class="classcard__desc">A playful introduction for children aged 6–12 (active 5-year-olds welcome too) — rhythm, footwork and Indian culture through dance.</p>
+        <ul class="classcard__facts">
+          <li><span>Who</span> Kids, ages 6–12</li>
+          <li><span>Size</span> ~8–10 per class</li>
+          <li><span>When</span> Tue 6:00pm</li>
+        </ul>
+        <a href="#contact" class="classcard__link">Enquire <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="classcard" data-reveal>
+        <div class="classcard__top">
+          <h3 class="classcard__title">Advanced Lessons</h3>
+          <span class="classcard__tag">By level</span>
+        </div>
+        <p class="classcard__desc">Extensive training as done in India — repertoire, technique and stage preparation for committed students.</p>
+        <ul class="classcard__facts">
+          <li><span>Who</span> Continuing students</li>
+          <li><span>Format</span> Group</li>
+          <li><span>When</span> Saturdays</li>
+        </ul>
+        <a href="#contact" class="classcard__link">Enquire <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="classcard classcard--accent" data-reveal>
+        <div class="classcard__top">
+          <h3 class="classcard__title">Private &amp; Semi-Private</h3>
+          <span class="classcard__tag">1:1 / small</span>
+        </div>
+        <p class="classcard__desc">One-to-one or small-group coaching tailored to your goals and pace — the fastest way to progress.</p>
+        <ul class="classcard__facts">
+          <li><span>Who</span> Ladies &amp; kids</li>
+          <li><span>Format</span> Private or semi-private</li>
+          <li><span>When</span> By arrangement</li>
+        </ul>
+        <a href="#contact" class="classcard__link">Enquire <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <p class="classes__note" data-reveal>
+      Registration is open. <!-- PLACEHOLDER: add current fees if you'd like them shown --> Contact us for current fees, start dates and to reserve a spot.
+    </p>
+  </section>
+
+  <!-- ============================= SCHEDULE + LOCATIONS ============================= -->
+  <section id="schedule" class="section container">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__bar"></span>Schedule &amp; locations</span>
+      <h2 class="sec-head__title">Where &amp; when we dance.</h2>
+    </header>
+
+    <div class="sched">
+      <div class="sched__table" data-reveal>
+        <!-- PLACEHOLDER: confirm/adjust current term times. COPY a row to add more. -->
+        <div class="sched__row sched__row--head" aria-hidden="true">
+          <span>Day</span><span>Class</span><span>Time</span><span>Where</span>
+        </div>
+        <div class="sched__row">
+          <span data-l="Day">Sunday</span>
+          <span data-l="Class">Ladies — Beginner</span>
+          <span data-l="Time">11:30am – 12:30pm</span>
+          <span data-l="Where">Burnaby Temple</span>
+        </div>
+        <div class="sched__row">
+          <span data-l="Day">Tuesday</span>
+          <span data-l="Class">Kids — Beginner</span>
+          <span data-l="Time">6:00 – 7:00pm</span>
+          <span data-l="Where">Burnaby Temple</span>
+        </div>
+        <div class="sched__row">
+          <span data-l="Day">Tuesday</span>
+          <span data-l="Class">Ladies — Beginner</span>
+          <span data-l="Time">7:00 – 8:00pm</span>
+          <span data-l="Where">Burnaby Temple</span>
+        </div>
+        <div class="sched__row">
+          <span data-l="Day">Saturday</span>
+          <span data-l="Class">Advanced Lessons</span>
+          <span data-l="Time">By arrangement</span>
+          <span data-l="Where">Burnaby / N. Delta</span>
+        </div>
+      </div>
+
+      <aside class="sched__locations" data-reveal>
+        <div class="loc">
+          <h3 class="loc__name">Burnaby</h3>
+          <p class="loc__addr">Hindu Temple<br />5420 Marine Drive, Burnaby, BC</p>
+          <a class="loc__map" href="https://maps.google.com/?q=5420+Marine+Drive+Burnaby+BC">Open in Maps ↗</a>
+        </div>
+        <div class="loc">
+          <h3 class="loc__name">North Delta</h3>
+          <p class="loc__addr">Classes also held in the<br />North Delta area.</p>
+          <!-- PLACEHOLDER: add exact North Delta address + map link -->
+          <a class="loc__map" href="#contact">Contact for details ↗</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================= TEACHER ============================= -->
+  <section id="teacher" class="section section--stage" data-stage>
+    <div class="container teacher">
+      <div class="teacher__media" data-reveal>
+        <!--
+          PLACEHOLDER PHOTO: replace this figure's contents with a photo of Sonal:
+          <img src="assets/sonal-munshi.jpg" alt="Sonal Munshi, Kathak teacher" class="teacher__img" />
+        -->
+        <figure class="teacher__ph">
+          <img src="assets/logo.png" alt="Margi Dance Academy" />
+        </figure>
+      </div>
+      <div class="teacher__text" data-reveal>
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__bar"></span>Your teacher</span>
+        <h2 class="teacher__name">Sonal Munshi</h2>
+        <p class="teacher__role">Founder &amp; Instructor · Gold Medallist</p>
+        <div class="prose prose--light">
+          <p>
+            Sonal is a gold-medallist Kathak instructor who trained in India and
+            has been teaching in the Vancouver area for years. Students describe
+            her as a patient, inspiring role model with real attention to detail
+            and technique.
+          </p>
+          <p>
+            Her classes go beyond steps — helping students build strength and
+            stamina, and connect with Indian culture, music and their traditional
+            roots. Every dancer, from first-timers to stage performers, is met
+            where they are.
+          </p>
+        </div>
+        <a href="#contact" class="btn btn--solid">Learn with Sonal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= VOICES / TESTIMONIALS ============================= -->
+  <section id="voices" class="section container">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__bar"></span>Voices</span>
+      <h2 class="sec-head__title">What families say.</h2>
+    </header>
+
+    <div class="voices">
+      <!-- Real reviews from the academy's page. COPY a block to add more. -->
+      <figure class="voice voice--tall" data-reveal>
+        <blockquote>My daughter has been learning Kathak with Sonal Munshi for 5 years. She is a good teacher and an inspiring role model to her students. I appreciate her attention to detail and technique — the classes have also helped in understanding and maintaining Indian culture and rich history.</blockquote>
+        <figcaption>Preeya Dajee <span>Parent</span></figcaption>
+      </figure>
+      <figure class="voice" data-reveal>
+        <blockquote>My daughter Kashi has been learning Kathak for over 5 years now. It has improved her strength &amp; stamina, and she has learned about yog, music, and to appreciate her traditional roots.</blockquote>
+        <figcaption>Harish Shukla <span>Parent</span></figcaption>
+      </figure>
+      <figure class="voice" data-reveal>
+        <blockquote>All thanks to our guruji, we got an opportunity to perform on stage in front of Lord Krishna.</blockquote>
+        <figcaption>Sonam &amp; Hetal <span>Students, age 7 &amp; 9</span></figcaption>
+      </figure>
+      <figure class="voice" data-reveal>
+        <blockquote>I am so blessed to have an amazing teacher, and thankful for her patience towards us.</blockquote>
+        <figcaption>Sneha Movva <span>Student</span></figcaption>
+      </figure>
+      <figure class="voice" data-reveal>
+        <blockquote>I thoroughly enjoy my Kathak class. I feel refreshed after an hour of dancing.</blockquote>
+        <figcaption>Manju Agarwal <span>Student</span></figcaption>
+      </figure>
+      <figure class="voice" data-reveal>
+        <blockquote>Sonal ji, you made dancing effortless for a first-timer. I look forward to my class as it re-energises me. Many thanks!</blockquote>
+        <figcaption>Aparna Agarwal <span>Student</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================= GALLERY ============================= -->
+  <section id="gallery" class="section container">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__bar"></span>Gallery</span>
+      <h2 class="sec-head__title">Moments on stage.</h2>
+    </header>
+    <div class="gallery" data-reveal>
+      <!--
+        PLACEHOLDER PHOTOS: replace each .tile__ph with a real image:
+        <img src="assets/gallery-1.jpg" alt="Describe it" class="tile__img" />
+        Copy a <figure class="tile"> to add more.
+      -->
+      <figure class="tile tile--wide"><span class="tile__ph">Performance</span></figure>
+      <figure class="tile"><span class="tile__ph">Footwork</span></figure>
+      <figure class="tile"><span class="tile__ph">Recital</span></figure>
+      <figure class="tile"><span class="tile__ph">Group class</span></figure>
+      <figure class="tile tile--wide"><span class="tile__ph">Annual showcase</span></figure>
+    </div>
+  </section>
+
+  <!-- ============================= CONTACT ============================= -->
+  <section id="contact" class="section section--stage" data-stage>
+    <div class="container">
+      <header class="band-head band-head--center" data-reveal>
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__bar"></span>Contact &amp; enrol</span>
+        <h2 class="band-head__title">Come dance with us.</h2>
+        <p class="band-head__sub">Registration is open for ladies' and kids' classes. Reach out to reserve a spot or ask a question.</p>
+      </header>
+
+      <div class="contact">
+        <div class="contact__cards" data-reveal>
+          <a class="ccard" href="tel:+16045831635">
+            <span class="ccard__k">Call / Text</span>
+            <span class="ccard__v">604 583 1635</span>
+            <span class="ccard__v2">778 835 9598</span>
+          </a>
+          <a class="ccard" href="mailto:margidance@gmail.com">
+            <span class="ccard__k">Email</span>
+            <span class="ccard__v">margidance@gmail.com</span>
+          </a>
+          <a class="ccard" href="https://www.facebook.com/margi.dance/">
+            <span class="ccard__k">Facebook</span>
+            <span class="ccard__v">/margi.dance</span>
+          </a>
+          <div class="ccard ccard--static">
+            <span class="ccard__k">Studios</span>
+            <span class="ccard__v2">Burnaby Temple · 5420 Marine Dr</span>
+            <span class="ccard__v2">North Delta area</span>
+          </div>
+        </div>
+
+        <div class="contact__form" data-reveal>
+          <h3 class="contact__form-title">Enrolment enquiry</h3>
+          <!--
+            ===========================================================
+            GOOGLE FORM GOES HERE.
+            1. Create a form at forms.google.com
+            2. Send → < > (embed) → copy the <iframe> code
+            3. Delete the .form-placeholder <div> below and paste your
+               <iframe ...></iframe> here. Keep width="100%".
+            Example:
+            <iframe src="https://docs.google.com/forms/d/e/XXXX/viewform?embedded=true"
+                    width="100%" height="900" frameborder="0">Loading…</iframe>
+            ===========================================================
+          -->
+          <div class="form-placeholder">
+            <p><strong>Enrolment form goes here</strong></p>
+            <p>Paste your Google Form embed code in <code>index.html</code> (see the comment above). Until then, reach us by phone or email.</p>
+            <a href="mailto:margidance@gmail.com" class="btn btn--solid btn--sm">Email us instead</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="footer" data-stage>
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <img src="assets/logo.png" alt="Margi Dance Academy" class="footer__logo" />
+      <p class="footer__tag">Kathak · Indian classical dance · Burnaby &amp; North Delta</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#classes">Classes</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#teacher">Teacher</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer__meta">
+      <p>© <span id="year"></span> Margi Dance Academy</p>
+      <a href="#top" class="footer__top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================= LIBRARIES (CDN, no build step) ============================= -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
