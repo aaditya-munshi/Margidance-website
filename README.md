@@ -6,33 +6,43 @@ for the domain **margidanceacademy.com**.
 Plain static **HTML / CSS / JS — no build step**. Deploys as-is to Cloudflare Pages
 (or Netlify, GitHub Pages, etc.).
 
+**The content is real** — taken from the academy's Facebook page (teacher Sonal Munshi,
+Burnaby & North Delta locations, real class times, phone/email, and real testimonials).
+What's left is marked `PLACEHOLDER`: photos, the Google enrolment form, and exact fees.
+
+## Design language
+
+A warm **"stage & spotlight"** look, deliberately distinct from the sister portfolio site:
+theatrical dark hero with a pointer-tracked spotlight, alternating cream / deep-maroon
+"stage" bands, class **cards**, a Kathak-terms **marquee**, **count-up** stats, masked
+line reveals and sweep-fill buttons. Brand colours come from the Margi logo (saffron,
+marigold, maroon, olive). Fonts: **DM Serif Display** (headings) + **Mukta** (body).
+
 ## Files
 
 | File | What it is |
 |------|------------|
-| `index.html` | The whole page. All editable text is marked with `PLACEHOLDER`. |
-| `styles.css` | Warm Kathak theme. Re-colour everything from the `:root` variables at the top. |
-| `script.js` | Animations (scroll reveals, hero, magnetic buttons), nav, theme toggle. |
+| `index.html` | The whole page. Editable/unfinished bits are marked `PLACEHOLDER`. |
+| `styles.css` | Theme + layout. Re-colour everything from the `:root` variables at the top. |
+| `script.js` | Animations (masked hero, reveals, count-up, spotlight), nav, theme toggle. |
 | `_headers` | Security headers for Cloudflare Pages. |
 | `robots.txt` / `404.html` | Deploy niceties. |
-| `assets/` | Put your images here (see `assets/README.md`). |
+| `assets/` | Images live here — `logo.png` is the real logo; add photos (see `assets/README.md`). |
 
 ## How to edit (no coding needed)
 
 1. Open `index.html` in any text editor.
-2. **Search for `PLACEHOLDER`** — that word marks every piece of text, price,
-   phone number, address, and link you should replace with the academy's real info.
+2. **Search for `PLACEHOLDER`** — that word marks the few things left to add (photos,
+   the enrolment form, exact fees, the North Delta address).
 3. Save and refresh the page in your browser.
 
 ### Common edits
-- **Add a class / teacher / event / gallery photo / testimonial:** find the comment
-  that says **`COPY THIS BLOCK`**, copy that whole block, and paste it right below itself,
-  then edit the copy.
+- **Add a class card / testimonial / schedule row:** find a comment that says
+  **`COPY THIS BLOCK`** (or `COPY a row`), copy that block, paste it below itself, edit the copy.
 - **Change colours/fonts:** edit the `:root` variables at the top of `styles.css`
-  (`--accent` is the marigold, `--accent-2` the maroon).
-- **Photos:** drop image files into the `assets/` folder, then follow the
-  "swap to a photo" / "PLACEHOLDER PHOTO" comments in `index.html` to point an
-  `<img src="assets/…">` at them.
+  (`--saffron` primary, `--marigold` highlight, `--maroon` deep, `--stage` dark bands).
+- **Photos:** drop image files into `assets/`, then follow the `PLACEHOLDER PHOTO`
+  comments in `index.html` to point an `<img src="assets/…">` at them (teacher, gallery).
 
 ## Adding the enrollment form (Google Form)
 
@@ -53,13 +63,14 @@ The Contact section has a slot for a Google Form:
 5. Turn on **Always Use HTTPS** and **HSTS** in Cloudflare, and enable **2FA** on both
    Cloudflare and GitHub.
 
-## Notes / to-do (real content)
+## Notes / to-do (what's left)
 
-- Replace every `PLACEHOLDER`: academy name details, city, founding year, guru/founder
-  name & bio, teachers, class descriptions, weekly schedule, fees, events, testimonials,
-  email, phone, address, map link, social links.
-- Add real photos (hero, faculty, gallery) and an `assets/og-image.jpg` for link previews
-  (then uncomment the `og:image` line in `index.html`).
+- **Photos:** add a real photo of Sonal (`assets/sonal-munshi.jpg`) and gallery/performance
+  shots; also `assets/og-image.jpg` (1200×630) for link previews, then uncomment the
+  `og:image` line in `index.html`.
+- **Fees:** if you want prices shown, add them near the `PLACEHOLDER` note in the Classes section.
+- **North Delta address:** add the exact address + map link in the Schedule/Contact sections.
+- **Enrolment form:** create the Google Form and embed it (see above).
+- Verify the current term's class times before publishing (the schedule reflects past FB posts).
 - Animations load from a CDN — consider self-hosting GSAP/Lenis later for offline resilience
   (same follow-up as the sister portfolio site).
-# Margidance-website

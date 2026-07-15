@@ -1,10 +1,9 @@
 /* =============================================================
    MARGI DANCE ACADEMY · script.js
-   Motion layer built on GSAP + ScrollTrigger + Lenis (all via CDN).
-   Handles: smooth scroll, hero entrance, scroll reveals, magnetic
-   buttons, hero parallax, nav active-state + condense, theme, menu, year.
-   Everything degrades gracefully with no JS and respects
-   prefers-reduced-motion.
+   Motion layer on GSAP + ScrollTrigger + Lenis (via CDN).
+   Vocabulary: masked line reveal (hero), staggered fades,
+   count-up stats, a pointer-tracked stage spotlight, directional
+   section reveals. Degrades with no JS; respects reduced-motion.
    ============================================================= */
 
 (function () {
@@ -14,12 +13,11 @@
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Theme (light/dark) — defaults to warm "light" ---------- */
+  /* ---------- Theme (defaults to warm light) ---------- */
   var toggle = document.getElementById('theme-toggle');
   var stored = null;
   try { stored = localStorage.getItem('theme'); } catch (e) {}
   root.setAttribute('data-theme', stored || 'light');
-
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -50,39 +48,26 @@
 
   /* ---------- Nav condense on scroll ---------- */
   var nav = document.querySelector('.nav');
-  function onScrollNav() {
-    if (nav) { nav.classList.toggle('is-scrolled', window.scrollY > 24); }
-  }
+  function onScrollNav() { if (nav) { nav.classList.toggle('is-scrolled', window.scrollY > 24); } }
   onScrollNav();
+  window.addEventListener('scroll', onScrollNav, { passive: true });
 
   var hasGSAP = typeof window.gsap !== 'undefined';
   var hasLenis = typeof window.Lenis !== 'undefined';
 
-  /* ---------- Split the hero name into animatable characters ---------- */
-  var splitEl = document.querySelector('[data-split]');
-  var splitChars = [];
-  if (splitEl && hasGSAP && !reduceMotion) {
-    var text = splitEl.textContent;
-    splitEl.textContent = '';
-    text.split('').forEach(function (ch) {
-      var span = document.createElement('span');
-      span.className = 'char';
-      span.textContent = ch === ' ' ? ' ' : ch;
-      splitEl.appendChild(span);
-      splitChars.push(span);
-    });
-  }
-
   /* =========================================================
-     If GSAP is unavailable OR reduced motion is requested,
-     make sure everything is simply visible and stop here.
+     No GSAP or reduced motion → show everything, wire the
+     lightweight bits (count-up snaps to final), and stop.
      ========================================================= */
   if (!hasGSAP || reduceMotion) {
-    document.querySelectorAll('[data-reveal]').forEach(function (el) {
-      el.style.opacity = '1';
+    document.querySelectorAll('[data-reveal], [data-hero]').forEach(function (el) {
+      el.style.opacity = '1'; el.style.transform = 'none';
+    });
+    document.querySelectorAll('.hero__title .line > span').forEach(function (el) {
       el.style.transform = 'none';
     });
-    window.addEventListener('scroll', onScrollNav, { passive: true });
+    var heroTitleStatic = document.querySelector('.hero__title');
+    if (heroTitleStatic) { heroTitleStatic.style.opacity = '1'; }
     initNavSpy();
     return;
   }
@@ -90,7 +75,7 @@
   var gsap = window.gsap;
   gsap.registerPlugin(window.ScrollTrigger);
 
-  /* ---------- Lenis smooth scroll, synced to ScrollTrigger ---------- */
+  /* ---------- Lenis smooth scroll ---------- */
   if (hasLenis) {
     var lenis = new window.Lenis({
       duration: 1.1,
@@ -100,81 +85,63 @@
     lenis.on('scroll', window.ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
-
-    // Make in-page anchor links use Lenis for a smooth glide.
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var id = a.getAttribute('href');
         if (id.length > 1) {
           var target = document.querySelector(id);
-          if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
-        } else if (id === '#top') {
-          e.preventDefault(); lenis.scrollTo(0);
-        }
+          if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -72 }); }
+        } else if (id === '#top') { e.preventDefault(); lenis.scrollTo(0); }
       });
     });
   }
 
-  window.addEventListener('scroll', onScrollNav, { passive: true });
+  /* ---------- Hero entrance: masked line reveal + stagger ---------- */
+  var heroLines = gsap.utils.toArray('.hero__title .line > span');
+  var heroBits = gsap.utils.toArray('[data-hero]');
+  gsap.set(heroLines, { yPercent: 110 }); // GSAP owns the value (no CSS transform to stack onto)
+  gsap.set('.hero__title', { opacity: 1 }); // reveal the container; lines are masked below
+  var heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  heroTl
+    .to(heroLines, { yPercent: 0, duration: 1.0, stagger: 0.11 }, 0.15)
+    .to(heroBits, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 0.5);
 
-  /* ---------- Hero entrance timeline ---------- */
-  var heroReveals = gsap.utils.toArray('.hero [data-reveal]');
-  var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-  if (splitChars.length) {
-    gsap.set('.hero__name', { opacity: 1, y: 0 });
-    tl.to('.hero__eyebrow', { opacity: 1, y: 0, duration: 0.6 }, 0.1)
-      .from(splitChars, {
-        yPercent: 120, opacity: 0, duration: 0.8, stagger: 0.03, ease: 'power4.out'
-      }, 0.2);
-    var rest = heroReveals.filter(function (el) {
-      return !el.classList.contains('hero__eyebrow') && !el.classList.contains('hero__name');
+  /* ---------- Pointer-tracked stage spotlight (fine pointers only) ---------- */
+  var spot = document.querySelector('.hero__spot');
+  var heroEl = document.querySelector('.hero');
+  var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (spot && heroEl && finePointer) {
+    heroEl.addEventListener('mousemove', function (e) {
+      var r = heroEl.getBoundingClientRect();
+      var mx = ((e.clientX - r.left) / r.width) * 100;
+      var my = ((e.clientY - r.top) / r.height) * 100;
+      gsap.to(spot, { '--mx': mx + '%', '--my': my + '%', duration: 0.6, ease: 'power2.out' });
     });
-    tl.to(rest, { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 }, 0.5);
-  } else {
-    tl.to(heroReveals, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, 0.1);
   }
 
-  /* ---------- Scroll-triggered reveals (batched, staggered) ---------- */
-  var sectionReveals = gsap.utils.toArray('[data-reveal]').filter(function (el) {
-    return !el.closest('.hero');
+  /* ---------- Directional section reveals ---------- */
+  gsap.utils.toArray('[data-reveal]').forEach(function (el) {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+    });
   });
 
-  window.ScrollTrigger.batch(sectionReveals, {
-    start: 'top 88%',
-    onEnter: function (batch) {
-      gsap.to(batch, {
-        opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', overwrite: true
-      });
-    },
-    once: true
+  /* ---------- Count-up stats ---------- */
+  gsap.utils.toArray('[data-count]').forEach(function (el) {
+    var end = parseFloat(el.getAttribute('data-count')) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var obj = { v: 0 };
+    window.ScrollTrigger.create({
+      trigger: el, start: 'top 90%', once: true,
+      onEnter: function () {
+        gsap.to(obj, {
+          v: end, duration: 1.4, ease: 'power2.out',
+          onUpdate: function () { el.textContent = Math.round(obj.v) + suffix; }
+        });
+      }
+    });
   });
-
-  /* ---------- Hero parallax (subtle) ---------- */
-  var portrait = document.querySelector('.portrait');
-  if (portrait) {
-    gsap.to(portrait, {
-      yPercent: -8, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
-  }
-
-  /* ---------- Magnetic buttons ---------- */
-  var isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (isFinePointer) {
-    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
-      var strength = 0.35;
-      el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        var x = (e.clientX - (r.left + r.width / 2)) * strength;
-        var y = (e.clientY - (r.top + r.height / 2)) * strength;
-        gsap.to(el, { x: x, y: y, duration: 0.4, ease: 'power3.out' });
-      });
-      el.addEventListener('mouseleave', function () {
-        gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-      });
-    });
-  }
 
   /* ---------- Nav active-section spy ---------- */
   initNavSpy();
@@ -182,7 +149,6 @@
   function initNavSpy() {
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
     if (!navLinks.length || !('IntersectionObserver' in window)) { return; }
-
     var map = {};
     navLinks.forEach(function (a) {
       var id = a.getAttribute('href');
@@ -191,7 +157,6 @@
         if (sec) { map[id] = a; }
       }
     });
-
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -201,7 +166,6 @@
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-
     Object.keys(map).forEach(function (id) {
       var sec = document.querySelector(id);
       if (sec) { spy.observe(sec); }
